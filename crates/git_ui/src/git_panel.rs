@@ -92,6 +92,8 @@ actions!(
     ]
 );
 
+const DEFAULT_COMMIT_MESSAGE_PROMPT: &str = include_str!("commit_message_prompt.txt");
+
 fn prompt<T>(
     msg: &str,
     detail: Option<&str>,
@@ -1883,14 +1885,12 @@ impl GitPanel {
 
                 let text_empty = subject.trim().is_empty();
 
-                const DEFAULT_PROMPT: &str = include_str!("commit_message_prompt.txt");
-                
                 let prompt = cx.update(|cx| {
                     GitPanelSettings::get_global(cx)
                         .commit_message_prompt
                         .as_ref()
                         .map(|s| s.as_str())
-                        .unwrap_or(DEFAULT_PROMPT)
+                        .unwrap_or(DEFAULT_COMMIT_MESSAGE_PROMPT)
                 })?;
 
                 let content = if text_empty {
