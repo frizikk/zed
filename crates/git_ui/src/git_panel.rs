@@ -92,6 +92,8 @@ actions!(
     ]
 );
 
+const DEFAULT_COMMIT_MESSAGE_PROMPT: &str = include_str!("commit_message_prompt.txt");
+
 fn prompt<T>(
     msg: &str,
     detail: Option<&str>,
@@ -1883,13 +1885,19 @@ impl GitPanel {
 
                 let text_empty = subject.trim().is_empty();
 
-                let content = if text_empty {
-                    format!("{PROMPT}\nHere are the changes in this commit:\n{diff_text}")
-                } else {
-                    format!("{PROMPT}\nHere is the user's subject line:\n{subject}\nHere are the changes in this commit:\n{diff_text}\n")
-                };
+                let prompt = cx.update(|cx| {
+                    GitPanelSettings::get_global(cx)
+                        .commit_message_prompt
+                        .as_ref()
+                        .map(|s| s.as_str())
+                        .unwrap_or(DEFAULT_COMMIT_MESSAGE_PROMPT)
+                })?;
 
-                const PROMPT: &str = include_str!("commit_message_prompt.txt");
+                let content = if text_empty {
+                    format!("{prompt}\nHere are the changes in this commit:\n{diff_text}")
+                } else {
+                    format!("{prompt}\nHere is the user's subject line:\n{subject}\nHere are the changes in this commit:\n{diff_text}\n")
+                };
 
                 let request = LanguageModelRequest {
                     thread_id: None,

@@ -814,6 +814,15 @@
     //
     // Default: false
     "collapse_untracked_diff": false,
+    // Custom prompt to use when generating commit messages with AI.
+    // If not set, uses the default prompt that follows standard Git commit conventions.
+    // You can customize this to enforce specific commit message formats (e.g., Conventional Commits).
+    //
+    // Example for Conventional Commits:
+    // "commit_message_prompt": "You are an expert at writing Git commits. Write a commit message that follows the Conventional Commits specification (https://www.conventionalcommits.org/). The format should be: <type>(<optional scope>): <description>. Types can be: feat, fix, docs, style, refactor, test, chore. Only return the commit message in your response."
+    //
+    // Default: null (uses built-in prompt)
+    // "commit_message_prompt": null,
     "scrollbar": {
       // When to show the scrollbar in the git panel.
       //

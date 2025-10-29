@@ -512,6 +512,12 @@ pub struct GitPanelSettingsContent {
     ///
     /// Default: false
     pub collapse_untracked_diff: Option<bool>,
+
+    /// Custom prompt to use when generating commit messages with AI.
+    /// If not set, uses the default prompt that follows standard Git commit conventions.
+    ///
+    /// Default: uses built-in prompt
+    pub commit_message_prompt: Option<String>,
 }
 
 #[derive(
